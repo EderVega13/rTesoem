@@ -1,0 +1,120 @@
+/* ===== MiniMap.css (pegar completo) ===== */
+
+/* Wrapper fijo en pantalla */
+.minimap-wrapper {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  z-index: 1100;
+  transition: all 300ms ease-in-out;
+}
+
+/* Tamaños */
+.minimap-wrapper.compact { width: 200px; height: 150px; }
+.minimap-wrapper.expanded {
+  bottom: 50%;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 600px;
+  height: 450px;
+  z-index: 1200;
+}
+
+/* Contenedor principal (contexto para posicionamiento absoluto) */
+.minimap-container {
+  position: relative;              /* requerido para que z-index de hijos funcione */
+  width: 100%;
+  height: 100%;
+  border: 2px solid #2e7d32;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+}
+
+/* Transparencia en modo compacto */
+.minimap-wrapper.compact .minimap-container {
+  opacity: 0.35;
+  background-color: rgba(27, 94, 32, 0.4);
+}
+.minimap-wrapper.compact .minimap-container:hover {
+  opacity: 1;
+  background-color: transparent;
+}
+
+/* Estilo en modo expandido */
+.minimap-wrapper.expanded .minimap-container {
+  opacity: 1;
+  background-color: transparent;
+  border: 3px solid #4caf50;
+  box-shadow: 0 8px 32px rgba(46, 125, 50, 0.4);
+}
+
+/* Imagen del mapa */
+.minimap-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Marcadores en SVG: no bloquear clics del botón */
+.minimap-markers {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;            /* el SVG no intercepta eventos */  /* MDN */
+}
+.location-marker {
+  pointer-events: auto;            /* los círculos sí reciben clic */  /* MDN */
+  cursor: pointer;
+  fill: #81c784;
+  stroke: #a5d6a7;
+  stroke-width: 0.5;
+  transition: all 200ms ease;
+}
+.location-marker:hover {
+  r: 5;
+  fill: #4caf50;
+  filter: drop-shadow(0 0 4px rgba(76, 175, 80, 0.8));
+}
+.location-marker.current {
+  fill: #2e7d32;
+  stroke: #4caf50;
+  stroke-width: 1;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Etiquetas */
+.location-label {
+  font-size: 8px;
+  fill: #fff;
+  font-weight: bold;
+  pointer-events: none;
+  text-shadow: 1px 1px 2px rgba(27, 94, 32, 0.8);
+  background-color: rgba(46, 125, 50, 0.7);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* Botón de cerrar por encima de todo */
+.minimap-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 9999;                   /* por encima del SVG/imagen */
+  background-color: rgba(46, 125, 50, 0.8) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+.minimap-close-btn:hover {
+  background-color: rgba(46, 125, 50, 0.9) !important;
+}
+
+/* Animación de pulso para ubicación actual */
+@keyframes pulse {
+  0%   { r: 3; opacity: 1; }
+  50%  { r: 5; opacity: 0.8; }
+  100% { r: 3; opacity: 1; }
+}

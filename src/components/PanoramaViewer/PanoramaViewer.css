@@ -1,0 +1,10 @@
+.panorama-container{
+  position:relative;width:100%;height:100%;background:#001400;overflow:hidden;display:flex;align-items:center;justify-content:center
+}
+.panorama-image{width:100%;height:100%;object-fit:cover;display:block;animation:pan 8s ease-in-out infinite}
+.panorama-image.fade-out{animation:fadeOut .5s ease-out forwards}
+.panorama-image.fade-in{animation:fadeIn .5s ease-in forwards}
+.location-banner{position:absolute;top:80px;left:50%;transform:translateX(-50%);background:rgba(27,94,32,.7);padding:12px 24px;border-radius:30px;z-index:100;backdrop-filter:blur(10px);border:1px solid rgba(165,214,167,.3)}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pan{0%,100%{transform:scale(1) translateX(0)}50%{transform:scale(1.05) translateX(10px)}}

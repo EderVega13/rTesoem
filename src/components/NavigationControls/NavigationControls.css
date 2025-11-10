@@ -1,0 +1,8 @@
+.nav-controls-container{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:auto;display:flex;justify-content:center;align-items:center;z-index:999;pointer-events:none}
+.nav-buttons-row{display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:center;background-color:rgba(27,94,32,.6);padding:10px 15px;border-radius:40px;backdrop-filter:blur(8px);border:1px solid rgba(76,175,80,.3);box-shadow:0 4px 16px rgba(46,125,50,.3);pointer-events:auto;transition:all .3s ease}
+.nav-buttons-row button{display:flex !important;align-items:center !important;justify-content:center !important;padding:8px !important;border-radius:8px !important;transition:all .2s ease !important;font-size:1.2rem}
+.nav-buttons-row button svg{width:20px !important;height:20px !important}
+.nav-buttons-row button:hover:not(:disabled){transform:scale(1.1);background-color:rgba(76,175,80,.15) !important}
+.nav-buttons-row button:active:not(:disabled){transform:scale(.95)}
+.nav-buttons-row button:disabled{opacity:.4;cursor:not-allowed}
+@media (max-width:768px){.nav-buttons-row{gap:6px;padding:8px 12px}.nav-buttons-row button{padding:6px !important}.nav-buttons-row button svg{width:18px !important;height:18px !important}}
