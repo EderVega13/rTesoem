@@ -1,0 +1,107 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+.cont{
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(rgba(0,0,0,0.35)),url(../img/contc.jpg);
+    background-size: cover;
+    background-position: center;
+}
+.regre{
+    width: 85%;
+    margin: auto;
+    padding: 35px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+     
+} 
+.regre ul li{
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+.regre ul li a{
+    text-decoration: none;
+    color: white;
+    text-transform: uppercase;
+}
+.regre ul li::after{
+    content: '';
+    height: 3px;
+    width: 0;
+    background: #6AA62E;
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    transition: 0.5s;
+}
+.regre ul li:hover::after{
+    width: 100%;
+}
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+.cont {
+    padding: 20px;
+}
+
+.regre ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 15px;
+}
+
+.regre a {
+    text-decoration: none;
+    color: #333;
+}
+
+.mapa {
+    margin-top: 20px; /* separa el mapa del menú */
+    padding: 20px;     /* agrega espacio interno */
+}
+
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nombres {
+    color: white;
+    margin-top: 40px;
+    padding: 0 50px;
+    animation: fadeInUp 1.5s ease-out;
+}
+
+.nombres h1 {
+    margin-bottom: 20px;
+    font-size: 36px;
+}
+
+.nombres {
+    margin-top: 20px;
+    color: white;
+    font-size: 18px;
+}
+
+.nombres i {
+    margin-right: 10px;
+    color: #6AA62E;
+}
+
